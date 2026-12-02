@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI-Based Local Problem Reporting System - Report garbage, damaged roads, streetlights, and more. AI-powered categorization and real-time tracking for a smarter, cleaner city." />
+  <title>CivicAI - AI-Based Local Problem Reporting System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" id="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2"/>
+            <path d="M20 8 L28 18 L24 18 L24 28 L16 28 L16 18 L12 18 Z" fill="url(#logoGrad)"/>
+            <circle cx="20" cy="32" r="2" fill="url(#logoGrad)"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">Civic<span class="logo-ai">AI</span></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+        <li><a href="#modules" class="nav-link">Modules</a></li>
+        <li><a href="#stats" class="nav-link">Impact</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost" id="nav-login-btn">Log In</a>
+        <a href="register.html" class="btn btn-primary" id="nav-register-btn">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>AI-Powered Smart City Platform</span>
+      </div>
+      <h1 class="hero-title">
+        Report Local Problems.<br />
+        <span class="gradient-text">Let AI Fix Your City.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Empowering citizens to report civic issues instantly. Our AI automatically categorizes, prioritizes, and routes complaints to the right department making cities smarter, faster, and cleaner.
+      </p>
+      <div class="hero-cta">
+        <a href="report.html" class="btn btn-primary btn-lg" id="hero-report-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Report a Problem
+        </a>
+        <a href="#how-it-works" class="btn btn-outline btn-lg" id="hero-learn-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          How It Works
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-number" data-target="12450">0</span>
+          <span class="hero-stat-label">Issues Reported</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-number" data-target="9830">0</span>
+          <span class="hero-stat-label">Resolved</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-number" data-target="98">0</span>
+          <span class="hero-stat-label">AI Accuracy %</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-number" data-target="340">0</span>
+          <span class="hero-stat-label">Active Users</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+  <!-- TICKER -->
+  <div class="ticker-band">
+    <div class="ticker-track">
+      <span>Road Damage - Resolved in 48hrs</span>
+      <span>Water Leakage - AI Priority: HIGH</span>
+      <span>Garbage Accumulation - Assigned to Dept.</span>
+      <span>Streetlight Failure - Verified and Forwarded</span>
+      <span>Drainage Problem - In Progress</span>
+      <span>Illegal Dumping - Reported and Categorized</span>
+      <span>Road Damage - Resolved in 48hrs</span>
+      <span>Water Leakage - AI Priority: HIGH</span>
+      <span>Garbage Accumulation - Assigned to Dept.</span>
+      <span>Streetlight Failure - Verified and Forwarded</span>
+    </div>
+  </div>
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Why CivicAI?</div>
+        <h2 class="section-title">Smarter Civic Management<br /><span class="gradient-text">Powered by Intelligence</span></h2>
+        <p class="section-subtitle">Our AI-driven platform transforms how citizens interact with local government making every complaint count.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" id="feat-ai">
+          <div class="feature-icon" style="--icon-color: #6366f1;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/><path d="M18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>
+          </div>
+          <h3>AI Auto-Classification</h3>
+          <p>Our NLP engine instantly reads your complaint description and identifies the problem type and assigns it to the correct department with no manual sorting needed.</p>
+          <div class="feature-tag">NLP - Machine Learning</div>
+        </div>
+        <div class="feature-card" id="feat-priority">
+          <div class="feature-icon" style="--icon-color: #f59e0b;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+          </div>
+          <h3>Smart Priority Scoring</h3>
+          <p>AI evaluates severity, location impact, and urgency to score every complaint. Critical issues like water pipe bursts rise instantly to the top.</p>
+          <div class="feature-tag">Priority Engine - Real-time</div>
+        </div>
+        <div class="feature-card" id="feat-duplicate">
+          <div class="feature-icon" style="--icon-color: #10b981;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75"/></svg>
+          </div>
+          <h3>Duplicate Detection</h3>
+          <p>Advanced similarity algorithms compare new reports with existing ones. Duplicate complaints are merged, reducing clutter and ensuring focused action.</p>
+          <div class="feature-tag">Similarity AI - Deduplication</div>
+        </div>
+        <div class="feature-card" id="feat-tracking">
+          <div class="feature-icon" style="--icon-color: #06b6d4;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+          </div>
+          <h3>Real-Time Tracking</h3>
+          <p>Follow your complaint journey from Reported to Resolved with live status updates, department assignments, and progress notifications.</p>
+          <div class="feature-tag">Live Updates - GPS Location</div>
+        </div>
+        <div class="feature-card" id="feat-dept">
+          <div class="feature-icon" style="--icon-color: #ec4899;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/></svg>
+          </div>
+          <h3>Auto Department Routing</h3>
+          <p>Every complaint is automatically forwarded to the correct municipal department with zero human intervention required.</p>
+          <div class="feature-tag">Smart Routing - Multi-Dept.</div>
+        </div>
+        <div class="feature-card" id="feat-analytics">
+          <div class="feature-icon" style="--icon-color: #f97316;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"/></svg>
+          </div>
+          <h3>Admin Analytics Dashboard</h3>
+          <p>Powerful visual dashboards show area-wise hotspots, category breakdowns, resolution times, and city health scores at a glance.</p>
+          <div class="feature-tag">Analytics - Heatmaps - KPIs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">The Process</div>
+        <h2 class="section-title">From Report to Resolution<br /><span class="gradient-text">In 5 Simple Steps</span></h2>
+        <p class="section-subtitle">Our streamlined AI pipeline ensures every complaint is handled quickly, accurately, and transparently.</p>
+      </div>
+      <div class="steps-wrapper">
+        <div class="steps-line"></div>
+        <div class="steps-grid">
+          <div class="step-card" id="step-1">
+            <div class="step-number">01</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/></svg>
+            </div>
+            <h3>Submit Complaint</h3>
+            <p>Fill out a form with a description, upload photos, and pin the location on an interactive map.</p>
+          </div>
+          <div class="step-card" id="step-2">
+            <div class="step-number">02</div>
+            <div class="step-icon" style="--step-color: #f59e0b;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+            </div>
+            <h3>AI Analysis</h3>
+            <p>NLP model reads the complaint, determines the category, checks for duplicates, and assigns a priority level.</p>
+          </div>
+          <div class="step-card" id="step-3">
+            <div class="step-number">03</div>
+            <div class="step-icon" style="--step-color: #10b981;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+            </div>
+            <h3>Admin Verification</h3>
+            <p>Administrators review the AI-tagged complaint, verify authenticity, and confirm the assigned department.</p>
+          </div>
+          <div class="step-card" id="step-4">
+            <div class="step-number">04</div>
+            <div class="step-icon" style="--step-color: #ec4899;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+            </div>
+            <h3>Department Assignment</h3>
+            <p>The complaint is assigned to the responsible authority with a deadline and field workers get instant notifications.</p>
+          </div>
+          <div class="step-card" id="step-5">
+            <div class="step-number">05</div>
+            <div class="step-icon" style="--step-color: #06b6d4;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3>Track and Resolve</h3>
+            <p>Citizens track real-time status updates. Once resolved, the department closes the complaint and citizen is notified.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- MODULES -->
+  <section class="modules" id="modules">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">System Modules</div>
+        <h2 class="section-title">Built to Scale.<br /><span class="gradient-text">Designed to Serve.</span></h2>
+        <p class="section-subtitle">Six powerful modules working in harmony to deliver a complete civic management ecosystem.</p>
+      </div>
+      <div class="modules-grid">
+        <div class="module-card" id="mod-user">
+          <div class="module-number">M1</div>
+          <div class="module-icon">&#128100;</div>
+          <h3>User Module</h3>
+          <p>Register, log in, manage your profile, and submit local problems with descriptions, images, and GPS location details.</p>
+          <ul class="module-list">
+            <li>Secure Registration and Login</li>
+            <li>Profile Management</li>
+            <li>Complaint Submission Form</li>
+            <li>Image and Location Upload</li>
+          </ul>
+        </div>
+        <div class="module-card featured" id="mod-ai">
+          <div class="module-badge">Core AI</div>
+          <div class="module-number">M2</div>
+          <div class="module-icon">&#129302;</div>
+          <h3>AI Analysis Module</h3>
+          <p>NLP-powered engine reads complaint text, auto-classifies the problem category, and assigns intelligent priority levels.</p>
+          <ul class="module-list">
+            <li>NLP Text Classification</li>
+            <li>Category Auto-Detection</li>
+            <li>Priority Level Prediction</li>
+            <li>Contextual Severity Scoring</li>
+          </ul>
+        </div>
+        <div class="module-card" id="mod-manage">
+          <div class="module-number">M3</div>
+          <div class="module-icon">&#128203;</div>
+          <h3>Complaint Management</h3>
+          <p>Centralized storage and management of all complaints. Admins can verify, edit, assign, and manage complaint lifecycles.</p>
+          <ul class="module-list">
+            <li>Complaint Database</li>
+            <li>Admin Verification Panel</li>
+            <li>Department Assignment</li>
+            <li>Status Editing</li>
+          </ul>
+        </div>
+        <div class="module-card" id="mod-dup">
+          <div class="module-number">M4</div>
+          <div class="module-icon">&#128269;</div>
+          <h3>Duplicate Detection</h3>
+          <p>AI compares new complaints with existing reports to identify similar issues, preventing redundant submissions.</p>
+          <ul class="module-list">
+            <li>Similarity Vector Matching</li>
+            <li>Location-Based Clustering</li>
+            <li>Smart Merge Suggestions</li>
+            <li>Deduplication Alerts</li>
+          </ul>
+        </div>
+        <div class="module-card" id="mod-track">
+          <div class="module-number">M5</div>
+          <div class="module-icon">&#128205;</div>
+          <h3>Complaint Tracking</h3>
+          <p>Follow your complaint journey through every stage: Reported, Verified, Assigned, In Progress, and Resolved.</p>
+          <ul class="module-list">
+            <li>5-Stage Status Pipeline</li>
+            <li>Real-Time Notifications</li>
+            <li>Timeline View</li>
+            <li>Progress Milestones</li>
+          </ul>
+        </div>
+        <div class="module-card" id="mod-admin">
+          <div class="module-number">M6</div>
+          <div class="module-icon">&#128202;</div>
+          <h3>Admin and Analytics</h3>
+          <p>Comprehensive dashboards with area-wise heatmaps, category breakdowns, KPIs, and full complaint management tools.</p>
+          <ul class="module-list">
+            <li>Visual Analytics Dashboard</li>
+            <li>Area-wise Heatmaps</li>
+            <li>KPI Reporting</li>
+            <li>Bulk Complaint Management</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CATEGORIES -->
+  <section class="categories" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Report Types</div>
+        <h2 class="section-title">What Can You <span class="gradient-text">Report?</span></h2>
+        <p class="section-subtitle">CivicAI handles a wide range of civic complaints. Just describe the issue and let AI do the rest.</p>
+      </div>
+      <div class="categories-grid">
+        <div class="category-card" id="cat-road">
+          <div class="cat-icon">&#128679;</div>
+          <h4>Damaged Roads</h4>
+          <div class="cat-bar"><div class="cat-fill" style="--fill: 85%; --bar-color: #6366f1;"></div></div>
+          <span class="cat-count">3,240 Reports</span>
+        </div>
+        <div class="category-card" id="cat-garbage">
+          <div class="cat-icon">&#128465;</div>
+          <h4>Garbage Accumulation</h4>
+          <div class="cat-bar"><div class="cat-fill" style="--fill: 72%; --bar-color: #10b981;"></div></div>
+          <span class="cat-count">2,780 Reports</span>
+        </div>
+        <div class="category-card" id="cat-light">
+          <div class="cat-icon">&#128161;</div>
+          <h4>Streetlight Failure</h4>
+          <div class="cat-bar"><div class="cat-fill" style="--fill: 61%; --bar-color: #f59e0b;"></div></div>
+          <span class="cat-count">2,350 Reports</span>
+        </div>
+        <div class="category-card" id="cat-water">
+          <div class="cat-icon">&#128167;</div>
+          <h4>Water Leakage</h4>
+          <div class="cat-bar"><div class="cat-fill" style="--fill: 54%; --bar-color: #06b6d4;"></div></div>
+          <span class="cat-count">2,080 Reports</span>
+        </div>
+        <div class="category-card" id="cat-drain">
+          <div class="cat-icon">&#128688;</div>
+          <h4>Drainage Problems</h4>
+          <div class="cat-bar"><div class="cat-fill" style="--fill: 47%; --bar-color: #ec4899;"></div></div>
+          <span class="cat-count">1,800 Reports</span>
+        </div>
+        <div class="category-card" id="cat-other">
+          <div class="cat-icon">&#9888;</div>
+          <h4>Other Issues</h4>
+          <div class="cat-bar"><div class="cat-fill" style="--fill: 38%; --bar-color: #f97316;"></div></div>
+          <span class="cat-count">1,460 Reports</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- STATS -->
+  <section class="stats-section" id="stats">
+    <div class="stats-bg"></div>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Our Impact</div>
+        <h2 class="section-title">Numbers That <span class="gradient-text">Speak Volumes</span></h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card" id="stat-1">
+          <div class="stat-icon">&#127965;</div>
+          <div class="stat-value" data-target="12450">0</div>
+          <div class="stat-label">Total Complaints Filed</div>
+          <div class="stat-trend up">Up 24% this month</div>
+        </div>
+        <div class="stat-card" id="stat-2">
+          <div class="stat-icon">&#9989;</div>
+          <div class="stat-value" data-target="9830">0</div>
+          <div class="stat-label">Issues Resolved</div>
+          <div class="stat-trend up">79% resolution rate</div>
+        </div>
+        <div class="stat-card" id="stat-3">
+          <div class="stat-icon">&#9889;</div>
+          <div class="stat-value" data-target="48">0</div>
+          <div class="stat-label">Avg. Resolution Hours</div>
+          <div class="stat-trend down">60% faster than manual</div>
+        </div>
+        <div class="stat-card" id="stat-4">
+          <div class="stat-icon">&#129302;</div>
+          <div class="stat-value" data-target="98">0</div>
+          <div class="stat-label">AI Classification Accuracy %</div>
+          <div class="stat-trend up">Industry-leading precision</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Community Voice</div>
+        <h2 class="section-title">What Citizens <span class="gradient-text">Are Saying</span></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card" id="test-1">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"I reported a broken road near my colony and within 48 hours it was fixed! The real-time tracking kept me informed every step of the way."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="--av-color: #6366f1;">RS</div>
+            <div>
+              <strong>Ramesh Sharma</strong>
+              <span>Citizen, Ward 12</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card" id="test-2">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"The AI correctly identified my complaint about a burst water pipe as HIGH priority and immediately routed it to the water department. Amazing!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="--av-color: #10b981;">PK</div>
+            <div>
+              <strong>Priya Kumar</strong>
+              <span>Resident, Sector 7</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card" id="test-3">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+          <p>"As an admin, the analytics dashboard is a game changer. I can see complaint hotspots on the map and allocate resources much more efficiently."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="--av-color: #f59e0b;">AJ</div>
+            <div>
+              <strong>Arjun Joshi</strong>
+              <span>Municipal Officer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CTA -->
+  <section class="cta-section" id="cta">
+    <div class="cta-glow"></div>
+    <div class="container">
+      <div class="cta-content">
+        <h2>Your City. Your Voice.<br /><span class="gradient-text">Your AI.</span></h2>
+        <p>Join thousands of citizens making their communities better. Report a problem today and watch AI-powered governance transform your neighborhood.</p>
+        <div class="cta-buttons">
+          <a href="register.html" class="btn btn-primary btn-xl" id="cta-register-btn">Create Free Account</a>
+          <a href="report.html" class="btn btn-glass btn-xl" id="cta-report-btn">Report a Problem Now</a>
+        </div>
+        <div class="cta-note">Free to use - No credit card required - 100% secure</div>
+      </div>
+    </div>
+  </section>
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Get In Touch</div>
+        <h2 class="section-title">Contact <span class="gradient-text">and Support</span></h2>
+        <p class="section-subtitle">Have questions or need help? Reach out to the CivicAI team.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item" id="contact-email">
+            <div class="contact-icon">&#128231;</div>
+            <div>
+              <strong>Email Support</strong>
+              <span>support@civicai.gov.in</span>
+            </div>
+          </div>
+          <div class="contact-item" id="contact-phone">
+            <div class="contact-icon">&#128222;</div>
+            <div>
+              <strong>Helpline</strong>
+              <span>1800-CIVIC-AI (24/7)</span>
+            </div>
+          </div>
+          <div class="contact-item" id="contact-office">
+            <div class="contact-icon">&#127963;</div>
+            <div>
+              <strong>Office</strong>
+              <span>Municipal Corporation Building, City Center</span>
+            </div>
+          </div>
+          <div class="contact-item" id="contact-emergency">
+            <div class="contact-icon">&#128680;</div>
+            <div>
+              <strong>Emergency</strong>
+              <span>Use HIGH priority flag in the complaint form</span>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form" id="contact-form" onsubmit="handleContactSubmit(event)">
+          <div class="form-group">
+            <label for="contact-name">Your Name</label>
+            <input type="text" id="contact-name" placeholder="Enter your full name" required />
+          </div>
+          <div class="form-group">
+            <label for="contact-email-input">Email Address</label>
+            <input type="email" id="contact-email-input" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" rows="4" placeholder="Describe your query or feedback..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="contact-submit-btn">Send Message</button>
+          <div class="form-success" id="form-success">Message sent successfully! We will respond within 24 hours.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <div class="logo-icon">
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="20" cy="20" r="18" stroke="url(#footerLogoGrad)" stroke-width="2"/>
+                <path d="M20 8 L28 18 L24 18 L24 28 L16 28 L16 18 L12 18 Z" fill="url(#footerLogoGrad)"/>
+                <circle cx="20" cy="32" r="2" fill="url(#footerLogoGrad)"/>
+                <defs>
+                  <linearGradient id="footerLogoGrad" x1="0" y1="0" x2="40" y2="40">
+                    <stop offset="0%" stop-color="#6366f1"/>
+                    <stop offset="100%" stop-color="#06b6d4"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="logo-text">Civic<span class="logo-ai">AI</span></span>
+          </div>
+          <p>AI-powered civic complaint management for smarter, responsive, and transparent local governance.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-btn" id="footer-twitter" aria-label="Twitter">X</a>
+            <a href="#" class="social-btn" id="footer-linkedin" aria-label="LinkedIn">in</a>
+            <a href="#" class="social-btn" id="footer-github" aria-label="GitHub">GH</a>
+          </div>
+        </div>
+        <div class="footer-links-group">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="report.html">Report a Problem</a></li>
+            <li><a href="track.html">Track Complaint</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4>Modules</h4>
+          <ul>
+            <li><a href="#">AI Analysis</a></li>
+            <li><a href="#">Duplicate Detection</a></li>
+            <li><a href="#">Admin Dashboard</a></li>
+            <li><a href="#">Analytics</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">API Reference</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>2025 CivicAI - AI-Based Local Problem Reporting System. All rights reserved.</span>
+        <span>Built with love for smarter cities</span>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
+
+
