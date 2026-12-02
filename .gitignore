@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+venv/
+backend/venv/
+*.sqlite3
+.env
+
+# Django generated static & media
+backend/staticfiles/
+backend/media/
+
+# Node
+frontend/node_modules/
+node_modules/
+
+# Scratch / IDE
+frontend/src/scratch/
+.vscode/
+.DS_Store
